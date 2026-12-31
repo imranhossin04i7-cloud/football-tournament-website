@@ -80,7 +80,7 @@ function render(list){
   head.append(icon,info);card.append(head);
   const btn=document.createElement("a");btn.className="download";btn.textContent="⬇  APK ডাউনলোড করুন";btn.href=app.downloadUrl;
   if(app.downloadUrl==="PASTE_DIRECT_APK_DOWNLOAD_LINK_HERE"){btn.addEventListener("click",e=>{e.preventDefault();alert("প্রথমে এই অ্যাপের আসল APK ডাউনলোড লিংক বসাতে হবে।");});}
-  else {btn.target="_blank";btn.rel="noopener";}
+  else {btn.removeAttribute("target");btn.removeAttribute("rel");}
   card.append(btn);
   const desc=document.createElement("p");desc.className="description";desc.textContent=app.description;card.append(desc);
   const features=document.createElement("div");features.className="features";
